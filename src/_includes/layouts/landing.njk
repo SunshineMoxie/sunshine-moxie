@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+bodyData:
+  layout: landing
+---
+
+{% include "partials/header-bar.njk" %}
+
+<main class="landing-page">
+  {{ content | safe }}
+</main>
+
+{% include "partials/footer-landing.njk" %}

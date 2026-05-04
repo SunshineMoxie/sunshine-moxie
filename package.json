@@ -1,0 +1,12 @@
+{
+  "name": "sunshine-moxie",
+  "version": "1.0.0",
+  "description": "Eliyannah Amirah Yisrael — Writer / Director. A Sunshine Moxie Production.",
+  "scripts": {
+    "dev": "npx @11ty/eleventy --serve",
+    "build": "npx @11ty/eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  }
+}

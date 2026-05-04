@@ -1,0 +1,61 @@
+---
+layout: layouts/base.njk
+bodyData:
+  layout: site
+---
+
+{% include "partials/header-callsheet.njk" %}
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+{% include "partials/scene-nav.njk" %}
+
+<main class="main">
+  <section class="page {% if pageClass %}{{ pageClass }}{% endif %}">
+    {{ content | safe }}
+  </section>
+</main>
+
+{% include "partials/footer-site.njk" %}
+
+<script>
+(function () {
+  var months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  var today = new Date();
+  var dd = String(today.getDate()).padStart(2, '0');
+  var mm = months[today.getMonth()];
+  var yy = String(today.getFullYear()).slice(-2);
+  var dateEl = document.getElementById('todayDate');
+  if (dateEl) dateEl.textContent = dd + '.' + mm + '.' + yy;
+
+  var menuToggle = document.getElementById('menuToggle');
+  var sceneNav = document.getElementById('sceneNav');
+  var mobileOverlay = document.getElementById('mobileOverlay');
+
+  function closeMenu() {
+    if (!sceneNav) return;
+    sceneNav.classList.remove('is-open');
+    if (menuToggle) menuToggle.classList.remove('is-active');
+    if (mobileOverlay) mobileOverlay.classList.remove('is-visible');
+  }
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', function () {
+      var isOpen = sceneNav.classList.toggle('is-open');
+      menuToggle.classList.toggle('is-active', isOpen);
+      if (mobileOverlay) mobileOverlay.classList.toggle('is-visible', isOpen);
+    });
+  }
+
+  if (mobileOverlay) {
+    mobileOverlay.addEventListener('click', closeMenu);
+  }
+
+  var currentPage = document.body.dataset.page;
+  if (currentPage) {
+    document.querySelectorAll('.scene-list a').forEach(function (link) {
+      if (link.dataset.page === currentPage) link.classList.add('is-active');
+    });
+  }
+})();
+</script>
